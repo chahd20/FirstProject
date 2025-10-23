@@ -1,0 +1,11 @@
+<h2>Détails de l'Auteur</h2>
+
+<div style="border:1px solid #ccc; padding:15px; width:300px;">
+  
+    <p><strong>Nom :</strong> {{ author.username|upper }}</p>
+    <p><strong>Email :</strong> {{ author.email }}</p>
+    <p><strong>Nombre de livres :</strong> {{ author.nb_books }}</p>
+</div>
+
+<br>
+<a href="{{ path('app_ListAuthors') }}">⬅ Retour à la liste</a>

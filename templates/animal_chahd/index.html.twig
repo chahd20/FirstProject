@@ -1,0 +1,28 @@
+<h2>Liste des Auteurs</h2>
+
+<table border="3">
+    <tr>
+        <td>ID</td>
+        <td>Name</td>
+        <td>sexe</td>
+       
+        <td>Actions</td>
+    </tr>
+
+    {% for i in listauthor %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.name|upper }}</td>
+           
+            <td>{{ i.sexe }}</td>
+            <td>
+                <a href="{{ path('app_animal_show', {'id': i.id}) }}">Voir détails</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">Aucun animal trouvé.</td>
+        </tr>
+    {% endfor %}
+</table>
+

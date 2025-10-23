@@ -1,0 +1,27 @@
+<table border="3">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for author in listauthor %}
+            <tr>
+                <td>{{ author.id }}</td>
+                <td>{{ author.username }}</td>
+                <td>{{ author.email }}</td>
+                <td>
+                    <a href="{{ path('app_deleteAuthors', {'id': author.id}) }}">delete</a> |
+                    <a href="{{ path('app_updateAuthor', {'id': author.id}) }}">update</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">No authors found.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

@@ -1,0 +1,11 @@
+<h2>Book Details</h2>
+
+<div style="border:1px solid #ccc; padding:15px; width:400px;">
+    <p><strong>Title:</strong> {{ book.title }}</p>
+    <p><strong>Publication Date:</strong> {{ book.publicationDate|date('F j, Y H:i') }}</p>
+    <p><strong>Author:</strong> {{ book.author.username }}</p>
+</div>
+
+<br>
+<!-- ✅ URL absolue garantie -->
+<a href="/showBooks">← Back to list</a>

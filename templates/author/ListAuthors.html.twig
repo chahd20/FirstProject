@@ -1,0 +1,32 @@
+<h2>Liste des Auteurs</h2>
+
+<table border="3">
+    <tr>
+        <td>ID</td>
+        <td>Nom</td>
+        <td>Photo</td>
+        <td>Email</td>
+        <td>Nombre de livres</td>
+        <td>Actions</td>
+    </tr>
+
+    {% for i in ListAuthors %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.username|upper }}</td>
+            <td><img src="{{ i.picture }}" alt="{{ i.username }}" width="80"></td>
+            <td>{{ i.email }}</td>
+            <td>{{ i.nb_books }}</td>
+            <td>
+                <a href="{{ path('app_author_details', {'id': i.id}) }}">Voir détails</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">Aucun auteur trouvé.</td>
+        </tr>
+    {% endfor %}
+</table>
+
+<p><strong>Nombre total d'auteurs :</strong> {{ ListAuthors|length }}</p>
+<p><strong>Nombre total de livres :</strong> {{ ListAuthors|reduce((carry, a) => carry + a.nb_books, 0) }}</p>

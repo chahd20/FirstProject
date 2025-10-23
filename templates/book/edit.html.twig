@@ -1,0 +1,39 @@
+<h2>Modifier le Livre : {{ book.title }}</h2>
+
+<form method="post">
+    {{ form_start(form) }}
+    
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.title, 'Titre') }}<br>
+        {{ form_widget(form.title, {'attr': {'style': 'width: 300px; padding: 5px;'}}) }}
+        {{ form_errors(form.title) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.category, 'Catégorie') }}<br>
+        {{ form_widget(form.category, {'attr': {'style': 'width: 300px; padding: 5px;'}}) }}
+        {{ form_errors(form.category) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.publicationDate, 'Date de Publication') }}<br>
+        {{ form_widget(form.publicationDate, {'attr': {'style': 'width: 300px; padding: 5px;'}}) }}
+        {{ form_errors(form.publicationDate) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_label(form.author, 'Auteur') }}<br>
+        {{ form_widget(form.author, {'attr': {'style': 'width: 300px; padding: 5px;'}}) }}
+        {{ form_errors(form.author) }}
+    </div>
+
+    <div style="margin-bottom: 15px;">
+        {{ form_widget(form.published) }}
+        {{ form_label(form.published, 'Publié') }}
+        {{ form_errors(form.published) }}
+    </div>
+
+    
+    
+    {{ form_end(form) }}
+</form>

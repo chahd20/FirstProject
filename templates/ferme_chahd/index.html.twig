@@ -1,0 +1,28 @@
+<h2>Liste des FERMES</h2>
+
+<table border="3">
+    <tr>
+        <td>ID</td>
+        <td>Nom</td>
+        <td>nbr</td>
+       
+        <td>Actions</td>
+    </tr>
+
+    {% for i in ListAuthor %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.nom|upper }}</td>
+           
+            <td>{{ i.nbr }}</td>
+            <td>
+                <a href="{{ path('app_deleteFermeChahd', {'id': i.id}) }}">DELETE</a>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="6">Aucun ferme trouvé.</td>
+        </tr>
+    {% endfor %}
+</table>
+
